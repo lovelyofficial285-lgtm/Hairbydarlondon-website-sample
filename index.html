@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAR — Signature Hair Design | International Hair Artist | Mayfair, London</title>
+  <meta name="description" content="Dar — International Hair Artist to Royalty & Celebrities. Private styling in Mayfair, London. Honoured at British Parliament. Lifetime Achievement Award, Cambodia.">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Mono:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --espresso: #1B1512;
+      --espresso-light: #2a2220;
+      --cream: #F0EBE0;
+      --cream-dark: #E3DDCF;
+      --off-white: #F5F1EA;
+      --dark-text: #1B1512;
+      --gold-star: #C8A951;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --mono: 'Space Mono', 'Courier New', Courier, monospace;
+      --sans: 'Montserrat', Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--espresso);
+      color: var(--off-white);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--gold-star);
+      color: var(--espresso);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ═══════════════════════════════════════
+       TYPOGRAPHY
+    ═══════════════════════════════════════ */
+    .heading-serif {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .label-mono {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════════════
+       BUTTONS — thin outlined, no fill
+    ═══════════════════════════════════════ */
+    .btn-outline-dar {
+      display: inline-block;
+      padding: 15px 48px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--off-white);
+      border: 1px solid var(--off-white);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease);
+    }
+    .btn-outline-dar:hover {
+      background: var(--off-white);
+      color: var(--espresso);
+    }
+
+    /* Dark-on-cream variant */
+    .btn-outline-dar-dark {
+      color: var(--dark-text);
+      border-color: var(--dark-text);
+    }
+    .btn-outline-dar-dark:hover {
+      background: var(--dark-text);
+      color: var(--cream);
+    }
+
+    /* ═══════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.22s; }
+    .reveal-d3 { transition-delay: 0.34s; }
+    .reveal-d4 { transition-delay: 0.46s; }
+
+    /* ═══════════════════════════════════════
+       NAVBAR — minimal fixed
+    ═══════════════════════════════════════ */
+    .navbar-dar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 0;
+      transition: background 0.5s ease, padding 0.5s ease, border 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .navbar-dar.scrolled {
+      background: rgba(27,21,18,0.95);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(245,241,234,0.08);
+    }
+    .navbar-dar .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--off-white);
+      text-decoration: none;
+    }
+    .nav-brand:hover { color: var(--off-white); }
+
+    .nav-links-desktop {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links-desktop a {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links-desktop a:hover { color: var(--off-white); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1100;
+    }
+    .nav-hamburger span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--off-white);
+      transition: all 0.4s ease;
+      display: block;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,4px); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-4px); }
+
+    /* Mobile overlay */
+    .mobile-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1050;
+      background: rgba(27,21,18,0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .mobile-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-overlay ul {
+      list-style: none;
+      padding: 0;
+      text-align: center;
+    }
+    .mobile-overlay li {
+      margin: 16px 0;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.4s ease;
+    }
+    .mobile-overlay.open li {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-overlay.open li:nth-child(1) { transition-delay: 0.08s; }
+    .mobile-overlay.open li:nth-child(2) { transition-delay: 0.16s; }
+    .mobile-overlay.open li:nth-child(3) { transition-delay: 0.24s; }
+    .mobile-overlay.open li:nth-child(4) { transition-delay: 0.32s; }
+    .mobile-overlay.open li:nth-child(5) { transition-delay: 0.40s; }
+    .mobile-overlay.open li:nth-child(6) { transition-delay: 0.48s; }
+    .mobile-overlay a {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--off-white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-overlay a:hover { color: var(--gold-star); }
+
+    @media (max-width: 991px) {
+      .nav-links-desktop { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 1 — HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(27,21,18,0.62);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 400;
+      color: var(--off-white);
+      line-height: 1.08;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s var(--ease) forwards;
+    }
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.7);
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s var(--ease) forwards;
+    }
+    .hero-cta {
+      opacity: 0;
+      animation: fadeUp 1s 0.9s var(--ease) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll line */
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeUp 1s 1.3s var(--ease) forwards;
+    }
+    .scroll-cue span {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.45);
+    }
+    .scroll-cue-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, rgba(245,241,234,0.5), transparent);
+      animation: pulse 2.4s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.8; }
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 2 — SERVICES (espresso bg)
+    ═══════════════════════════════════════ */
+    .section-services {
+      background: var(--espresso);
+      padding: 110px 0 100px;
+    }
+    .section-services .section-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-services .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--off-white);
+      margin-bottom: 16px;
+    }
+    .section-services .section-head p {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.5);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      position: relative;
+    }
+    .services-grid .row { position: relative; }
+
+    .service-col {
+      text-align: center;
+    }
+    .service-img-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .service-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+    .service-img-wrap:hover img {
+      transform: scale(1.04);
+    }
+    .service-label {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--off-white);
+      margin-top: 4px;
+    }
+
+    /* Badge */
+    .services-badge {
+      position: absolute;
+      top: -22px;
+      right: -10px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--off-white);
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      z-index: 10;
+      padding: 10px;
+    }
+
+    @media (max-width: 767px) {
+      .services-badge {
+        top: -18px;
+        right: 10px;
+        width: 90px;
+        height: 90px;
+        font-size: 0.45rem;
+      }
+    }
+
+    .services-cta {
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 3 — TESTIMONIALS (cream bg)
+    ═══════════════════════════════════════ */
+    .section-testimonials {
+      background: var(--cream);
+      padding: 110px 0 100px;
+    }
+    .section-testimonials .section-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .section-testimonials .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 400;
+      color: var(--dark-text);
+      margin-bottom: 0;
+    }
+    .stars-row {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .stars-row i {
+      color: var(--gold-star);
+      font-size: 0.95rem;
+      margin: 0 2px;
+    }
+
+    .testimonial-card {
+      text-align: center;
+      padding: 0 18px;
+    }
+    .testimonial-card .quote-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--dark-text);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .testimonial-card .quote-text::before { content: '\201C'; }
+    .testimonial-card .quote-text::after { content: '\201D'; }
+    .testimonial-card .quote-name {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(27,21,18,0.5);
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 4 — GALLERY (espresso bg)
+    ═══════════════════════════════════════ */
+    .section-gallery {
+      background: var(--espresso);
+      padding: 110px 0 100px;
+    }
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 52px;
+    }
+    .gallery-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 400;
+      color: var(--off-white);
+      margin: 0;
+    }
+    .gallery-arrow {
+      background: none;
+      border: 1px solid rgba(245,241,234,0.3);
+      color: var(--off-white);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.85rem;
+    }
+    .gallery-arrow:hover {
+      background: var(--off-white);
+      color: var(--espresso);
+      border-color: var(--off-white);
+    }
+
+    .gallery-track-wrapper {
+      overflow: hidden;
+    }
+    .gallery-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 0.7s var(--ease);
+    }
+    .gallery-slide {
+      flex: 0 0 calc(33.333% - 12px);
+      min-width: 0;
+    }
+    .gallery-slide img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+    .gallery-slide:hover img { transform: scale(1.03); }
+
+    @media (max-width: 991px) {
+      .gallery-slide { flex: 0 0 calc(50% - 9px); }
+    }
+    @media (max-width: 575px) {
+      .gallery-slide { flex: 0 0 100%; }
+    }
+
+    .gallery-cta {
+      text-align: center;
+      margin-top: 52px;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 5 — MEET THE EXPERT (cream bg)
+    ═══════════════════════════════════════ */
+    .section-meet {
+      background: var(--cream);
+      padding: 0;
+    }
+    .meet-inner {
+      display: flex;
+      min-height: 700px;
+    }
+    .meet-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 70px 80px 24px;
+      max-width: 550px;
+      margin-left: auto;
+    }
+    @media (min-width: 1148px) {
+      .meet-text {
+        padding-left: calc((100vw - 1100px) / 2 + 24px);
+      }
+    }
+    .meet-text .label-mono {
+      color: rgba(27,21,18,0.5);
+      margin-bottom: 14px;
+    }
+    .meet-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      color: var(--dark-text);
+      margin-bottom: 28px;
+      line-height: 1.12;
+    }
+    .meet-text p {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(27,21,18,0.75);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .meet-text .accolades {
+      margin-top: 10px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(27,21,18,0.12);
+    }
+    .meet-text .accolades li {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(27,21,18,0.5);
+      margin-bottom: 8px;
+      list-style: none;
+      padding-left: 0;
+    }
+    .meet-text .accolades li::before {
+      content: '— ';
+    }
+
+    .meet-img {
+      flex: 1;
+      min-height: 100%;
+    }
+    .meet-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 991px) {
+      .meet-inner { flex-direction: column; }
+      .meet-text {
+        padding: 70px 30px;
+        max-width: 100%;
+        margin-left: 0;
+      }
+      .meet-img {
+        min-height: 450px;
+        order: 2;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION 6 — CONTACT / FOOTER (espresso)
+    ═══════════════════════════════════════ */
+    .section-contact {
+      background: var(--espresso);
+      padding: 100px 0 50px;
+      text-align: center;
+    }
+    .contact-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--off-white);
+      margin-bottom: 10px;
+    }
+    .contact-sub {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.45);
+      margin-bottom: 40px;
+    }
+
+    .contact-details {
+      margin-bottom: 42px;
+    }
+    .contact-details a,
+    .contact-details span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: rgba(245,241,234,0.65);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .contact-details a:hover { color: var(--off-white); }
+
+    .contact-social {
+      margin-bottom: 42px;
+    }
+    .contact-social a {
+      color: rgba(245,241,234,0.5);
+      font-size: 1.15rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    .contact-social a:hover { color: var(--off-white); }
+
+    .contact-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 40px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #25D366;
+      border: 1px solid #25D366;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      border-color: #1da851;
+      color: #fff;
+    }
+
+    /* Divider */
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(245,241,234,0.08);
+      margin: 0 auto 30px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+    .footer-bottom .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--off-white);
+      margin-bottom: 14px;
+    }
+    .footer-bottom p {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,241,234,0.25);
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       UTILITIES
+    ═══════════════════════════════════════ */
+    * { scroll-margin-top: 80px; }
+    .container-narrow { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav class="navbar-dar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">DAR</a>
+      <ul class="nav-links-desktop">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#meet">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileMenu">
+    <ul>
+      <li><a href="#services" class="mob-link">Services</a></li>
+      <li><a href="#testimonials" class="mob-link">Testimonials</a></li>
+      <li><a href="#gallery" class="mob-link">Gallery</a></li>
+      <li><a href="#meet" class="mob-link">About Dar</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+      <li><a href="#contact" class="mob-link">Book Now</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1 — HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <img class="hero-video" src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnhvQQPXmgeM48ENVK_lx9KAc9UZYDu7oTDYaPHAgFFWL7AjoV9A2bNXSye7TzgL0grRutNUqD95UdeoZb3ZL92FbMPvsPG3TpiuSwIweGVOx38u7SLHLDnlHucWLdfLy59j0E=s680-w680-h510-rw" alt="Dar signature hair design">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Signature<br>Hair Design</h1>
+      <p class="hero-sub">International Hair Artist — Mayfair, London</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-outline-dar">Book Now</a>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — SERVICES (espresso)
+  ═══════════════════════════════════════ -->
+  <section class="section-services" id="services">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <h2>Services</h2>
+        <p>Bespoke, private hair artistry — by appointment only</p>
+      </div>
+
+      <div class="services-grid reveal reveal-d1">
+        <div class="row g-4 position-relative">
+          <!-- Badge -->
+          <div class="services-badge">By<br>Appointment<br>Only</div>
+
+          <div class="col-md-4 service-col">
+            <div class="service-img-wrap">
+              <img src="https://images.pexels.com/photos/3993462/pexels-photo-3993462.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=600" alt="Precision hair cutting and colour service by Dar" loading="lazy">
+            </div>
+            <p class="service-label">Cut & Colour</p>
+          </div>
+          <div class="col-md-4 service-col">
+            <div class="service-img-wrap">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkUJsA9R2ksI6ERW7Dxfn-J5Z70MTdrMd6T5_sJe6gzWiWjcB1Ap3E9IF4KdGBLeRS6wXmaAmOjwPLZvVU1BeuUN_-zpVgTs_ElEOp2nHHzUfaFGFoqQDNkaeLw5CUy1OFLz9qO=s680-w680-h510-rw" alt="Private luxury hairstyling session by Dar" loading="lazy">
+            </div>
+            <p class="service-label">Private Styling</p>
+          </div>
+          <div class="col-md-4 service-col">
+            <div class="service-img-wrap">
+              <img src="https://images.pexels.com/photos/16440255/pexels-photo-16440255.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=600" alt="Elegant bridal hair styling by Dar" loading="lazy">
+            </div>
+            <p class="service-label">Bridal</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-cta reveal reveal-d2">
+        <a href="#contact" class="btn-outline-dar">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3 — TESTIMONIALS (cream)
+  ═══════════════════════════════════════ -->
+  <section class="section-testimonials" id="testimonials">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <h2>What Our Clients Are Saying</h2>
+      </div>
+      <div class="stars-row reveal reveal-d1">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+
+      <div class="row g-5">
+        <div class="col-md-4 reveal reveal-d1">
+          <div class="testimonial-card">
+            <p class="quote-text">Dar truly understands what you want before you even say it. Every appointment feels like a transformation — I always leave feeling like the best version of myself.</p>
+            <p class="quote-name">Sophia R.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-d2">
+          <div class="testimonial-card">
+            <p class="quote-text">An artist in every sense. Dar doesn't just do hair — he creates a look that reflects who you are. I've never trusted anyone else with my colour.</p>
+            <p class="quote-name">Amelia K.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-d3">
+          <div class="testimonial-card">
+            <p class="quote-text">I flew in from Dubai for my bridal trial and it was worth every mile. On the day, I felt absolutely breathtaking. Dar is simply the best in the world.</p>
+            <p class="quote-name">Nadia L.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — GALLERY (espresso)
+  ═══════════════════════════════════════ -->
+  <section class="section-gallery" id="gallery">
+    <div class="container-narrow">
+      <div class="gallery-header reveal">
+        <button class="gallery-arrow" id="galleryPrev" aria-label="Previous gallery images">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2>The Gallery</h2>
+        <button class="gallery-arrow" id="galleryNext" aria-label="Next gallery images">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="gallery-track-wrapper reveal reveal-d1">
+        <div class="gallery-track" id="galleryTrack">
+          <div class="gallery-slide">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnfq7BIWtmxb3FjmfieYxYiHTOqAbk0WJG2RCKZXAYV-BYUUDSLm8sOehIeCe3pADalnnCPmFH8Uy_m4Ru9pOsEGG7XNzb3yYrhu4w9R524tmcMbdDKhB64XSSwabxZTGpLyl4=s680-w680-h510-rw" alt="Sophisticated blonde hair styling by Dar" loading="lazy">
+          </div>
+          <div class="gallery-slide">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlqTL8KZMel-dMRWYsoLxGXNjZYxZGclMctem7FI26z8yPpuBE_qandEeF1j6TICao9IcZRyOFSuj7nst4jeGuT2eIIsuW7h0iX4I6p907Gd1vkatHsVpQKpyhrLsWCnn9duAHpMA=s680-w680-h510-rw" alt="Elegant vintage-inspired hairstyle by Dar" loading="lazy">
+          </div>
+          <div class="gallery-slide">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWklljg7tTw8frJQb6vmg5p7u1Q9k8EhBXVRU3rJNafokjm-9SbH5gqK1bEYheAl0isWilaq_l58IAsZa4UctDG6wYmkBn2Y-WPIjhUGMv_Fe114TSSLepiEkDFmh6on5qLkK7Y0tg=s680-w680-h510-rw" alt="Glamorous curled hairstyle by Dar" loading="lazy">
+          </div>
+          <div class="gallery-slide">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlgMqSWxwsoVIvZZ3zTtgWjnOGa-VMMAv43slX-D3XfnML6b8KdgC1CO5uJ_jYF3dkoWfnKuD5Nm595ZDPTLyuFwob6V7R2xSAGH_GQgD40wpJ3p3VYLF5eXf8yqpUtMbRPsHk=s680-w680-h510-rw" alt="Creative red hair colour by Dar" loading="lazy">
+          </div>
+          <div class="gallery-slide">
+            <img src="https://images.pexels.com/photos/6641213/pexels-photo-6641213.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1000&w=700" alt="Editorial portrait hairstyle by Dar" loading="lazy">
+          </div>
+          <div class="gallery-slide">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlrAOHHuXBj-aVkdqAN5zm8pBP_qlq3roGTzpbKNF4wTcaW25wlJYzKVdkMX5nYGOS_ZSnYmepyzDMOXzftebOcV-TjAfuMMEQnAeid1gFISBm8r1XmUljJABmKKfQT0GdRf64m3g=s680-w680-h510-rw" alt="Polished glamour look by Dar" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-cta reveal reveal-d2">
+        <a href="https://instagram.com/hairbydarlondon" target="_blank" rel="noopener" class="btn-outline-dar">View More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — MEET THE EXPERT (cream)
+  ═══════════════════════════════════════ -->
+  <section class="section-meet" id="meet">
+    <div class="container-fluid p-0">
+      <div class="meet-inner">
+        <div class="meet-text" id="meetText">
+          <div class="reveal">
+            <p class="label-mono">An Icon in Hair Design</p>
+            <h2>Meet Dar</h2>
+          </div>
+          <div class="reveal reveal-d1">
+            <p>Dar treats each client as a personality, not just a head of hair. Creating a hairstyle to suit the lifestyle and character of each client — that has always been his philosophy.</p>
+            <p>With decades of international experience serving royalty, celebrities, diplomats and private clients, Dar has earned a reputation as one of the most distinguished hair artists in the world. Based in the heart of Mayfair, London, his work blends technical precision with artistic intuition.</p>
+            <p>His approach is deeply personal: understand the person first, then create the look. No two clients are alike, and no two styles should be either.</p>
+          </div>
+          <div class="reveal reveal-d2">
+            <ul class="accolades">
+              <li>International Hair Artist</li>
+              <li>Royalty & Celebrity Clients</li>
+              <li>Honoured at the British Parliament</li>
+              <li>Lifetime Achievement Award, Cambodia</li>
+            </ul>
+          </div>
+        </div>
+        <div class="meet-img reveal">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnhvQQPXmgeM48ENVK_lx9KAc9UZYDu7oTDYaPHAgFFWL7AjoV9A2bNXSye7TzgL0grRutNUqD95UdeoZb3ZL92FbMPvsPG3TpiuSwIweGVOx38u7SLHLDnlHucWLdfLy59j0E=s680-w680-h510-rw" alt="Dar — International Hair Artist, portrait in his Mayfair studio" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 6 — CONTACT / FOOTER (espresso)
+  ═══════════════════════════════════════ -->
+  <section class="section-contact" id="contact">
+    <div class="container-narrow">
+      <div class="reveal">
+        <h2 class="contact-heading">Get in Touch</h2>
+        <p class="contact-sub">Book, Call, WhatsApp or Email</p>
+      </div>
+
+      <div class="contact-details reveal reveal-d1">
+        <a href="tel:+447956508178">+44 (0)7956 508178</a>
+        <a href="mailto:hairbydar@gmail.com">hairbydar@gmail.com</a>
+        <span>Mayfair, London</span>
+      </div>
+
+      <div class="contact-social reveal reveal-d2">
+        <a href="https://instagram.com/hairbydarlondon" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/447956508178" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <div class="contact-cta reveal reveal-d3">
+        <a href="#contact" class="btn-outline-dar">Book Now</a>
+        <a href="https://wa.me/447956508178?text=Hello%20Dar%2C%20I%20would%20like%20to%20book%20a%20private%20appointment." target="_blank" rel="noopener" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-divider" style="margin-top: 60px;"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-brand">DAR</p>
+        <p>&copy; 2025 Dar — Signature Hair Design. All rights reserved.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* ───────────────────────────────────
+       NAVBAR SCROLL
+    ─────────────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+    });
+
+    /* ───────────────────────────────────
+       MOBILE MENU
+    ─────────────────────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMenu() {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    hamburger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMenu(); }
+    });
+
+    document.querySelectorAll('.mob-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ───────────────────────────────────
+       INTERSECTION OBSERVER REVEALS
+    ─────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ───────────────────────────────────
+       GALLERY CAROUSEL
+    ─────────────────────────────────── */
+    const track = document.getElementById('galleryTrack');
+    const slides = track.querySelectorAll('.gallery-slide');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
+
+    let currentSlide = 0;
+
+    function getSlidesVisible() {
+      if (window.innerWidth <= 575) return 1;
+      if (window.innerWidth <= 991) return 2;
+      return 3;
+    }
+
+    function getMaxSlide() {
+      return Math.max(0, slides.length - getSlidesVisible());
+    }
+
+    function updateGallery() {
+      const visible = getSlidesVisible();
+      const gap = 18;
+      const slideWidth = (track.parentElement.offsetWidth - gap * (visible - 1)) / visible;
+      const offset = currentSlide * (slideWidth + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentSlide = currentSlide > 0 ? currentSlide - 1 : getMaxSlide();
+      updateGallery();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentSlide = currentSlide < getMaxSlide() ? currentSlide + 1 : 0;
+      updateGallery();
+    });
+
+    window.addEventListener('resize', () => {
+      if (currentSlide > getMaxSlide()) currentSlide = getMaxSlide();
+      updateGallery();
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          currentSlide = currentSlide < getMaxSlide() ? currentSlide + 1 : 0;
+        } else {
+          currentSlide = currentSlide > 0 ? currentSlide - 1 : getMaxSlide();
+        }
+        updateGallery();
+      }
+    }, { passive: true });
+
+    /* ───────────────────────────────────
+       SMOOTH SCROLL
+    ─────────────────────────────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ───────────────────────────────────
+       HERO PARALLAX (subtle)
+    ─────────────────────────────────── */
+    const heroContent = document.querySelector('.hero-content');
+    const heroVideo = document.querySelector('.hero-video');
+
+    window.addEventListener('scroll', () => {
+      const y = window.pageYOffset;
+      if (y < window.innerHeight) {
+        const fade = 1 - (y / window.innerHeight) * 1.1;
+        heroContent.style.opacity = Math.max(0, fade);
+        heroContent.style.transform = `translateY(${y * 0.25}px)`;
+        heroVideo.style.transform = `scale(${1 + y * 0.00025})`;
+      }
+    });
+  </script>
+
+</body>
+</html>
